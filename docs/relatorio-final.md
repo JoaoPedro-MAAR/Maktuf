@@ -564,3 +564,38 @@ done
 Rode os cenários um por vez e sem outra carga na máquina; um cenário sozinho
 leva de 2 a 15 minutos. Os valores numéricos dos gráficos de escala ficam em
 [escala.csv](relatorio/graficos/escala.csv).
+
+
+
+
+# Como a Inteligencia Artificial foi utilizado nesse Projeto - (Gemini, CLAUDE, Deepseek)
+
+## Etapa 0 e 1
+
+A IA foi utilizado para achar artigos relacionados ao MQTT e haver com o cenário em si especifico de dispositivos intermitentes, isso resultou no achado dos artigos colocados no trabalho e a descoberta da arquitetura DTN logo descartada após revisão com o Professor. 
+
+Em seguida, fizemos rascunhos de sequencia e de componentes na plataforma excalidraw e passamos para a inteligência artificial verificar algumas lacunas, corrigimos e fizemos isso iterativamente, quando achavamos que estava bom, concluimos e pedimos para ela fazer um arquivo do puml de diagramas 
+
+## Etapa 2
+
+
+Com base na descrição, restrições, requisitos e trade offs definidos na primeira etapa, pedimos para a IA realizar a elaboração detalhada dos requisitos do projeto, gerando um novo documento. Esse documento foi revisado por nós e aprovamos. O documento foi alterado conforme a implementação do código, quando duvidas ou divergencias surgiam foi pedido para a IA atualizar o requisitos.md em sua ultima seção com as decisões, e com a nossa justificativa. Isso acontecia porque nem sempre tudo na Etapa 0 e 1 estava profundo o suficiente, exemplo: Não definimos o tamanho da fila de mensagem então a IA ficava standby esperando nossa resposta
+
+Para a implementação do código em sua maioria foi gerado pelo Claude Modelo Opus 5.5, ademais o codigo foi revisado por nós e estudado por cada um dos integrantes do grupo depois da integração.
+
+Como a implementação foi feita:
+- 1. A partir dos resquisitos foram geradas tarefas no Projects do Github
+- 2. Cada tarefa continha, as dependencias, os requisitos que eram atendidos, a pasta onde devia ser implementada, como implementar, criterios de aceitação para ser valido a entrega, pontes possiveis de alinhamento
+- 3. Apos isso a tarefa era implementada pela IA
+- 4. Toda tarefa implementada precisava ser criado testes e todas elas passavam por um pipeline para garantir que nada subisse com falhas
+
+Os cenários de testes foram tratados como tarefas, porém neles pensavamos em cenários e mandavamos para a IA executar tal cenário, como por exemplo o teste de justiça, que pedimos para ele fazer esse teste especificamente
+
+Revisamos o codigo em pares validando e tirando duvidas e resolvendo problemas de perfomance encontrados na nossa aplicação.
+
+
+## Etapa 3 
+
+Nessa parte o modulo de metricas também foi tratado como uma tarefa e foi executada na etapa 2. Pedimos para a IA Plotar os graficos usando a biblioteca Matplotlib para a maioria significativa dos cenários apresentados.
+
+Por fim apresentamos. 
